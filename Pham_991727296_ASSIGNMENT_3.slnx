@@ -1,1 +1,4 @@
-<Solution />
+<Solution>
+  <Project Path="991727296_ASSET_CLIENT/991727296_ASSET_CLIENT.csproj" />
+  <Project Path="991727296_IT_ASSET_API/991727296_IT_ASSET_API.csproj" />
+</Solution>
