@@ -17,7 +17,7 @@ namespace _991727296_IT_ASSET_API.Controllers
             _context = context;
         }
 
-        // 1. POST /api/notifications/generate-overdue - ITAdmin only
+        // POST /api/notifications/generate-overdue - ITAdmin only
         [Authorize(Roles = "ITAdmin")]
         [HttpPost("api/notifications/generate-overdue")]
         public async Task<IActionResult> GenerateOverdueNotifications()
@@ -53,7 +53,7 @@ namespace _991727296_IT_ASSET_API.Controllers
             return Ok(new { message = $"Generated {count} new overdue notifications." });
         }
 
-        // 2. GET /api/notifications/my-alerts - Authenticated (Any)
+        // GET /api/notifications/my-alerts - Authenticated (Any)
         [Authorize]
         [HttpGet("api/notifications/my-alerts")]
         public async Task<IActionResult> GetMyAlerts()
@@ -68,7 +68,7 @@ namespace _991727296_IT_ASSET_API.Controllers
             return Ok(alerts);
         }
 
-        // 3. PUT /api/notifications/{id}/read - Authenticated (Any)
+        // PUT /api/notifications/{id}/read - Authenticated (Any)
         [Authorize]
         [HttpPut("api/notifications/{id}/read")]
         public async Task<IActionResult> MarkAsRead(int id)

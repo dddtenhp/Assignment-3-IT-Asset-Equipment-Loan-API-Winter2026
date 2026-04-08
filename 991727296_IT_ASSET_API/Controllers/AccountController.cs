@@ -19,7 +19,7 @@ namespace _991727296_IT_ASSET_API.Controllers
             _signInManager = signInManager;
         }
 
-        // POST /api/account/register - Anonymous
+        // POST /api/account/register 
         [HttpPost("api/account/register")]
         public async Task<IActionResult> Register([FromBody] RegisterDto model)
         {
@@ -33,13 +33,13 @@ namespace _991727296_IT_ASSET_API.Controllers
             var result = await _userManager.CreateAsync(user, model.Password);
             if (result.Succeeded)
             {
-                await _userManager.AddToRoleAsync(user, "Employee"); // Mặc định là Employee
+                await _userManager.AddToRoleAsync(user, "Employee");
                 return Ok(new { message = "Registered successfully" });
             }
             return BadRequest(result.Errors);
         }
 
-        // POST /api/account/login - Anonymous
+        // POST /api/account/login
         [HttpPost("api/account/login")]
         public async Task<IActionResult> Login([FromBody] LoginDto model)
         {
@@ -48,7 +48,7 @@ namespace _991727296_IT_ASSET_API.Controllers
             return Unauthorized();
         }
 
-        // POST /api/account/logout - Authenticated
+        // POST /api/account/logout 
         [Authorize]
         [HttpPost("api/account/logout")]
         public async Task<IActionResult> Logout()
@@ -57,7 +57,7 @@ namespace _991727296_IT_ASSET_API.Controllers
             return Ok(new { message = "Logged out" });
         }
 
-        // GET /api/users - ITAdmin only
+        // GET /api/users 
         [Authorize(Roles = "ITAdmin")]
         [HttpGet("api/users")]
         public async Task<IActionResult> GetAllUsers()
@@ -65,7 +65,7 @@ namespace _991727296_IT_ASSET_API.Controllers
             return Ok(await _userManager.Users.ToListAsync());
         }
 
-        // GET /api/users/me - Authenticated
+        // GET /api/users/me 
         [Authorize]
         [HttpGet("api/users/me")]
         public async Task<IActionResult> GetMe()
@@ -75,7 +75,7 @@ namespace _991727296_IT_ASSET_API.Controllers
             return Ok(user);
         }
 
-        // PUT /api/users/update - Authenticated
+        // PUT /api/users/update 
         [Authorize]
         [HttpPut("api/users/update")]
         public async Task<IActionResult> UpdateUser([FromBody] UpdateUserDto model)

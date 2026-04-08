@@ -17,18 +17,17 @@ namespace _991727296_IT_ASSET_API.Controllers
             _context = context;
         }
 
-        // 1. POST /api/checkout/{equipmentId} - Authenticated (Any)
+        // POST /api/checkout/{equipmentId} 
         [Authorize]
         [HttpPost("api/checkout/{equipmentId}")]
         public async Task<IActionResult> Checkout(int equipmentId, [FromBody] CheckoutDto dto)
-        {
-            // Get the Logged-in User's ID from the Auth Cookie
+        {      
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
             var equipment = await _context.Equipments.FindAsync(equipmentId);
             if (equipment == null) return NotFound("Equipment not found.");
 
-            // Logic: Check if the asset is available
+            // Check if the asset is available
             if (!equipment.IsAvailable) return BadRequest("This equipment is already checked out by another user.");
 
             // Create the Loan record
@@ -49,7 +48,7 @@ namespace _991727296_IT_ASSET_API.Controllers
             return Ok(new { message = "Equipment checked out successfully.", loanId = loan.LoanId });
         }
 
-        // 2. POST /api/checkin/{loanId} - Authenticated (Any)
+        // POST /api/checkin/{loanId}
         [Authorize]
         [HttpPost("api/checkin/{loanId}")]
         public async Task<IActionResult> Checkin(int loanId)
@@ -71,7 +70,7 @@ namespace _991727296_IT_ASSET_API.Controllers
             return Ok(new { message = "Equipment returned successfully. It is now available for others." });
         }
 
-        // 3. GET /api/loans/my-loans - Authenticated (Any)
+        // GET /api/loans/my-loans 
         [Authorize]
         [HttpGet("api/loans/my-loans")]
         public async Task<IActionResult> GetMyLoans()
@@ -86,7 +85,7 @@ namespace _991727296_IT_ASSET_API.Controllers
             return Ok(loans);
         }
 
-        // 4. GET /api/loans/all - ITAdmin only
+        // GET /api/loans/all 
         [Authorize(Roles = "ITAdmin")]
         [HttpGet("api/loans/all")]
         public async Task<IActionResult> GetAllLoans()
